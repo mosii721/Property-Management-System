@@ -1,0 +1,94 @@
+@url = http://localhost:5001
+
+@accessToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMjg1MzdhMy03M2E4LTQ3MzYtYjA4My0yY2Y2NGViMmU0ZGIiLCJlbWFpbCI6Im1pa2VhbHdhbmdhOTdAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYzNjM1MTc1LCJleHAiOjE3NjM2MzYwNzV9.xMA55FNy6Y52uMeVnEFkV_q_MIrzxEwPwcA2Lrql5aI
+###
+//admin
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+  "email":"mikealwanga97@gmail.com",
+  "password":"password"
+}
+
+### Request password reset
+POST {{url}}/auth/request_password_change
+Content-Type: application/json
+
+{
+  "email": "mikealwanga97@gmail.com"
+}
+
+
+### Verify OTP and update password
+POST {{url}}/auth/verifyOtpAndUpdatePassword
+Content-Type: application/json
+
+{
+  "email": "mikealwanga97@gmail.com",
+  "otp": "188435",
+  "newPassword": "jumamosi7"
+}
+
+
+
+###
+GET  {{url}}/auth/signout/44896f4d-e55a-454e-a86c-db5a554f5200
+Authorization: Bearer 
+
+###
+POST {{url}}/users
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Wise Boy",
+  "phone":"0733031821",
+  "email":"kipropmike58@gmail.com",
+  "password":"password",
+  "role":"landlord"
+}
+
+### Create Property
+POST {{url}}/properties
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "landlord_id": "f69a8773-fef5-403a-84b5-314d6e98641f",
+  "description": "This is an apartment located on the outskirts of Nairobi, featuring modern amenities and spacious living areas. It has 15 units each designed for comfort and convenience.",
+  "name": "GreenView Apartments Block A",
+  "location": {
+    "latitude": -1.23456,
+    "longitude": 36.78901,
+    "address": "Nairobi, Kahawa Wendani, Adjacent to Quickmart"
+  }
+}
+
+###
+GET {{url}}/properties
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Create Unit
+POST {{url}}/units
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "property_id": "9f3b13c2-0b74-4fe4-9ad9-c575fcc8d1aa",
+
+  "unit_number": "A-12",
+
+  "description": "This is a modern 3-bedroom unit with tiled floors, spacious living room, ample natural light, and secure parking. It is close to essential amenities and located in a quiet, private environment.",
+
+  "rent": 25000,
+
+  "bedrooms": 2,
+
+  "bathrooms": 3,
+
+  "square_feet": 780,
+
+  "status": "VACANT"
+}
